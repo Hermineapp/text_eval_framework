@@ -4,7 +4,7 @@ Module implémentant les métriques ROUGE (Recall-Oriented Understudy for Gistin
 
 from typing import List, Dict, Any, Union, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 try:
     from rouge_score import rouge_scorer

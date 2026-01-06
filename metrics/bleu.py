@@ -5,7 +5,7 @@ Module implémentant la métrique BLEU (Bilingual Evaluation Understudy).
 import nltk
 from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
 from typing import List, Dict, Any, Union, Optional, Tuple
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 
 class BLEUMetric(TextMetric):

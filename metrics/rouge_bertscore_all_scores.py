@@ -4,7 +4,7 @@ Module implémentant des versions complètes des métriques ROUGE et BERTScore.
 
 from typing import List, Dict, Any, Union, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 # ROUGE implementation
 try:

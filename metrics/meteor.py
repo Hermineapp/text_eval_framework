@@ -2,11 +2,17 @@
 Module implémentant la métrique METEOR (Metric for Evaluation of Translation with Explicit ORdering).
 """
 
-import nltk
-from nltk.translate.meteor_score import meteor_score
+import logging
 from typing import List, Dict, Any, Optional
+
+import nltk
 import numpy as np
-from core.metric_interface import TextMetric
+from nltk.translate.meteor_score import meteor_score
+
+from ..core.metric_interface import TextMetric
+
+# Configure module logger
+logger = logging.getLogger(__name__)
 
 
 class METEORMetric(TextMetric):
@@ -119,7 +125,7 @@ class METEORMetric(TextMetric):
                 )
                 individual_scores.append(score)
             except Exception as e:
-                print(f"Erreur lors du calcul de METEOR pour l'instance {i}: {e}")
+                logger.error(f"Erreur lors du calcul de METEOR pour l'instance {i}: {e}")
                 individual_scores.append(0.0)
                 
         # Calculer le score global (moyenne)

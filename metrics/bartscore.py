@@ -2,9 +2,15 @@
 Module implémentant la métrique BartScore pour l'évaluation de texte.
 """
 
+import logging
 from typing import List, Dict, Any, Optional
+
 import numpy as np
-from core.metric_interface import TextMetric
+
+from ..core.metric_interface import TextMetric
+
+# Configure module logger
+logger = logging.getLogger(__name__)
 
 try:
     import torch
@@ -81,9 +87,9 @@ class BartScorer:
                     score_list += curr_score_list
 
             except RuntimeError as e:
-                print(f'Error scoring batch: {e}')
-                print(f'source: {src_list}')
-                print(f'target: {tgt_list}')
+                logger.error(f'Error scoring batch: {e}')
+                logger.debug(f'source: {src_list}')
+                logger.debug(f'target: {tgt_list}')
                 # Continue with other batches instead of exiting
                 score_list += [-100.0] * len(src_list)  # Add placeholder scores
         

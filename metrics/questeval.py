@@ -8,7 +8,7 @@ import importlib.util
 import logging
 from typing import List, Dict, Any, Union, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 # Déterminer le chemin absolu du répertoire courant
 current_dir = os.path.dirname(os.path.abspath(__file__))

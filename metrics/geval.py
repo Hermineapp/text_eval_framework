@@ -17,7 +17,7 @@ import time
 import logging
 from typing import List, Dict, Any, Union, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 # Configuration du logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')

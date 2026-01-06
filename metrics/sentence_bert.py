@@ -4,7 +4,7 @@ Module implémentant la métrique SentenceBERT pour la similarité sémantique.
 
 from typing import List, Dict, Any, Union, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 
 try:
     from sentence_transformers import SentenceTransformer, util

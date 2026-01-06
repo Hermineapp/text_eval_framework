@@ -1,0 +1,148 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-eval-framework"
+version = "0.1.0"
+description = "A comprehensive framework for evaluating generated text using multiple metrics with human correlation analysis"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Text Eval Framework Team"}
+]
+keywords = [
+    "nlp",
+    "text-evaluation",
+    "metrics",
+    "bleu",
+    "rouge",
+    "bert-score",
+    "summarization",
+    "machine-translation",
+    "text-generation"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = [
+    "numpy>=1.26.4",
+    "pandas>=1.5.0",
+    "pyyaml>=6.0",
+    "jsonschema>=4.17.0",
+    "tqdm>=4.65.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.12.0",
+    "prettytable>=3.0.0",
+    "scipy>=1.10.0",
+    "datasets>=2.0.0",
+    "nltk>=3.8.0",
+    "rouge-score>=0.1.2",
+]
+
+[project.optional-dependencies]
+deep-learning = [
+    "torch>=1.12.0",
+    "transformers>=4.25.0",
+    "bert-score>=0.3.12",
+    "sentence-transformers>=2.2.2",
+    "evaluate>=0.4.0",
+    "pyemd>=0.5.1",
+    "pytorch-transformers>=1.1.0",
+]
+llm = [
+    "openai>=1.0.0",
+    "ollama>=0.1.17",
+]
+all = [
+    "text-eval-framework[deep-learning,llm]",
+    "spacy>=3.5.0",
+    "Unidecode>=1.3.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+text-eval = "text_eval_framework.main:main"
+
+[project.urls]
+Homepage = "https://github.com/text-eval-framework/text-eval-framework"
+Documentation = "https://github.com/text-eval-framework/text-eval-framework#readme"
+Repository = "https://github.com/text-eval-framework/text-eval-framework"
+Issues = "https://github.com/text-eval-framework/text-eval-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["text_eval_framework*", "core*", "metrics*", "utils*", "examples*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.mypy_cache
+    | \.pytest_cache
+    | \.venv
+    | venv
+    | build
+    | dist
+    | metrics/unieval_lib
+    | metrics/questeval_lib
+    | metrics/seval_ex_lib
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    "venv",
+    "metrics/unieval_lib",
+    "metrics/questeval_lib",
+    "metrics/seval_ex_lib",
+]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [
+    "metrics/unieval_lib",
+    "metrics/questeval_lib",
+    "metrics/seval_ex_lib",
+]

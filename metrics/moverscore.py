@@ -7,7 +7,7 @@ installé via pip: pip install moverscore
 
 from typing import List, Dict, Any, Optional
 import numpy as np
-from core.metric_interface import TextMetric
+from ..core.metric_interface import TextMetric
 from collections import defaultdict
 
 try:

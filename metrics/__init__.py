@@ -11,15 +11,25 @@ from .questeval import QuestEvalMetric
 from .bartscore import BartScoreMetric
 from .unieval import UniEvalMetric
 from .geval import GEvalMetric
+from .moverscore import MoverScoreMetric
+from .seval_ex import SEvalExMetric
+from .HFrouge import HuggingFaceRougeMetric
 
 __all__ = [
-    'BLEUMetric', 
-    'ROUGEMetric', 
-    'BERTScoreMetric', 
-    'METEORMetric', 
-    'SentenceBERTMetric', 
-    'QuestEvalMetric',
+    # Lexical metrics
+    'BLEUMetric',
+    'ROUGEMetric',
+    'METEORMetric',
+    'HuggingFaceRougeMetric',
+    # Neural embedding-based metrics
+    'BERTScoreMetric',
+    'SentenceBERTMetric',
+    'MoverScoreMetric',
     'BartScoreMetric',
-    'UniEvalMetric', 
-    "GEvalMetric"
+    # Task-specific neural metrics
+    'QuestEvalMetric',
+    'UniEvalMetric',
+    # LLM-based metrics
+    'GEvalMetric',
+    'SEvalExMetric',
 ]
