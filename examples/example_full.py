@@ -1,5 +1,5 @@
 """
-Exemple complet d'utilisation du framework avec configuration YAML et visualisations.
+Complete example using the framework with YAML configuration and visualizations.
 """
 
 import sys
@@ -7,7 +7,7 @@ import os
 import argparse
 import pandas as pd
 
-# Ajouter le répertoire parent au chemin de recherche
+# Add parent directory to path for imports
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from core.evaluator import TextEvaluator
@@ -18,26 +18,26 @@ from utils.visualization import create_correlation_dashboard
 
 def create_example_config(output_path: str) -> None:
     """
-    Crée un fichier de configuration d'exemple.
-    
+    Create an example configuration file.
+
     Args:
-        output_path: Chemin de sortie pour le fichier de configuration
+        output_path: Output path for the configuration file
     """
     config = create_default_config()
     save_config(config, output_path)
-    print(f"Configuration d'exemple créée et sauvegardée dans: {output_path}")
+    print(f"Example configuration created and saved to: {output_path}")
 
 
 def create_example_data(output_dir: str) -> None:
     """
-    Crée des fichiers de données d'exemple.
-    
+    Create example data files.
+
     Args:
-        output_dir: Répertoire de sortie pour les fichiers de données
+        output_dir: Output directory for the data files
     """
     os.makedirs(output_dir, exist_ok=True)
-    
-    # Créer des données d'exemple
+
+    # Create example data
     data = {
         'reference': [
             "The cat is on the mat.",
@@ -55,80 +55,80 @@ def create_example_data(output_dir: str) -> None:
         ],
         'human_score': [4.2, 3.8, 3.5, 4.5, 4.0]
     }
-    
-    # Sauvegarder en CSV
+
+    # Save as CSV
     df = pd.DataFrame(data)
     csv_path = os.path.join(output_dir, "example_data.csv")
     df.to_csv(csv_path, index=False)
-    
-    # Sauvegarder les références et candidats séparément
+
+    # Save references and candidates separately
     with open(os.path.join(output_dir, "references.txt"), 'w') as f:
         f.write('\n'.join(data['reference']))
-    
+
     with open(os.path.join(output_dir, "candidates.txt"), 'w') as f:
         f.write('\n'.join(data['candidate']))
-    
-    # Sauvegarder les scores humains séparément
+
+    # Save human scores separately
     human_scores_df = pd.DataFrame({'score': data['human_score']})
     human_scores_df.to_csv(os.path.join(output_dir, "human_scores.csv"), index=False)
-    
-    print(f"Données d'exemple créées et sauvegardées dans: {output_dir}")
+
+    print(f"Example data created and saved to: {output_dir}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Exemple complet du framework d'évaluation de texte")
-    parser.add_argument("--config", type=str, help="Chemin vers le fichier de configuration YAML")
-    parser.add_argument("--data", type=str, help="Chemin vers le fichier de données CSV")
-    parser.add_argument("--human-scores", type=str, help="Chemin vers le fichier de scores humains")
-    parser.add_argument("--output", type=str, default="results", help="Répertoire de sortie pour les résultats")
-    parser.add_argument("--create-config", type=str, help="Créer une configuration d'exemple et l'enregistrer")
-    parser.add_argument("--create-data", type=str, help="Créer des données d'exemple et les enregistrer")
-    
+    parser = argparse.ArgumentParser(description="Complete text evaluation framework example")
+    parser.add_argument("--config", type=str, help="Path to YAML configuration file")
+    parser.add_argument("--data", type=str, help="Path to CSV data file")
+    parser.add_argument("--human-scores", type=str, help="Path to human scores file")
+    parser.add_argument("--output", type=str, default="results", help="Output directory for results")
+    parser.add_argument("--create-config", type=str, help="Create example config and save to path")
+    parser.add_argument("--create-data", type=str, help="Create example data and save to directory")
+
     args = parser.parse_args()
-    
-    # Gérer les arguments spéciaux
+
+    # Handle special arguments
     if args.create_config:
         create_example_config(args.create_config)
         return
-    
+
     if args.create_data:
         create_example_data(args.create_data)
         return
-    
-    # Créer l'évaluateur
+
+    # Create the evaluator
     evaluator = TextEvaluator()
-    
-    # Configurer l'évaluateur depuis un fichier
+
+    # Configure from file if provided
     if args.config:
-        print(f"Chargement de la configuration depuis: {args.config}")
+        print(f"Loading configuration from: {args.config}")
         try:
             evaluator.from_config(args.config)
         except Exception as e:
-            print(f"Erreur lors du chargement de la configuration: {e}")
+            print(f"Error loading configuration: {e}")
             return
     else:
-        # Configuration minimale par défaut
+        # Default minimal configuration
         from metrics.bleu import BLEUMetric
         from metrics.rouge import ROUGEMetric
-        
-        print("Utilisation de la configuration par défaut (BLEU et ROUGE)")
+
+        print("Using default configuration (BLEU and ROUGE)")
         evaluator.add_metric(BLEUMetric())
         evaluator.add_metric(ROUGEMetric())
-    
-    # Charger les données
+
+    # Load data
     if args.data:
-        print(f"Chargement des données depuis: {args.data}")
+        print(f"Loading data from: {args.data}")
         try:
             data = load_eval_data(args.data, args.human_scores)
             references = data['references']
             candidates = data['candidates']
             human_scores = data.get('human_scores')
         except Exception as e:
-            print(f"Erreur lors du chargement des données: {e}")
+            print(f"Error loading data: {e}")
             return
     else:
-        # Données d'exemple
-        print("Utilisation des données d'exemple")
+        # Example data
+        print("Using example data")
         references = [
             "The cat is on the mat.",
             "The weather is nice today.",
@@ -140,46 +140,46 @@ def main():
             "Books are my favorite thing to read."
         ]
         human_scores = [4.2, 3.8, 3.5]
-    
-    # Créer les répertoires de sortie
+
+    # Create output directories
     os.makedirs(args.output, exist_ok=True)
     visualizations_dir = os.path.join(args.output, "visualizations")
     os.makedirs(visualizations_dir, exist_ok=True)
-    
-    # Évaluer et calculer les corrélations si des scores humains sont disponibles
+
+    # Evaluate with correlation if human scores available
     if human_scores:
-        print(f"Évaluation avec corrélation aux scores humains ({len(human_scores)} scores)")
+        print(f"Evaluating with human score correlation ({len(human_scores)} scores)")
         results = evaluator.evaluate_with_human_correlation(
-            references, 
+            references,
             candidates,
             human_scores
         )
-        
-        # Ajouter les scores humains aux résultats pour la visualisation
+
+        # Add human scores to results for visualization
         results['human_scores'] = human_scores
-        
-        # Créer un tableau de bord de visualisations
-        print("Création des visualisations...")
+
+        # Create visualization dashboard
+        print("Creating visualizations...")
         viz_files = create_correlation_dashboard(results, visualizations_dir)
-        print(f"{len(viz_files)} visualisations créées dans: {visualizations_dir}")
-        
-        # Afficher le rapport de corrélation
-        print("\nRapport de corrélation avec les évaluations humaines:")
+        print(f"{len(viz_files)} visualizations created in: {visualizations_dir}")
+
+        # Display correlation report
+        print("\nCorrelation report with human evaluations:")
         print(results['correlation_report'])
-        
-        # Identifier la meilleure métrique
+
+        # Identify best metric
         best_metric, best_correlation = results['best_metric']
-        print(f"\nLa métrique la plus corrélée avec les jugements humains: {best_metric} ({best_correlation:.3f})")
+        print(f"\nMetric most correlated with human judgments: {best_metric} ({best_correlation:.3f})")
     else:
-        print("Évaluation sans corrélation (pas de scores humains disponibles)")
+        print("Evaluating without correlation (no human scores available)")
         results = evaluator.evaluate(references, candidates)
-    
-    # Générer un rapport
+
+    # Generate report
     report = evaluator.generate_report(results, args.output)
-    
-    print("\nRésumé du rapport:")
+
+    print("\nReport summary:")
     print(report.summary())
-    print(f"\nRapport complet sauvegardé dans: {args.output}")
+    print(f"\nFull report saved to: {args.output}")
 
 
 if __name__ == "__main__":

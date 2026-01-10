@@ -1,84 +1,117 @@
-metrics/__pycache__/
-results_all_metrics/
-core/__pycache__/
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project-specific
+results/
 evaluation_results/
+*.log
+
+# Example outputs and interim results
 examples/results/
+examples/summeval_results/
+examples/summeval_results_test/
+
+# Data files (users should provide their own)
+data/
+
+# Model cache directories
+*.pt
+*.bin
+models/
+
+# Logs from metric libraries
 metrics/questeval_lib/logs/
-utils/__pycache__/
-metrics/questeval_lib/__pycache__/
-examples/__pycache__/
-data/example_data.csv
-metrics/unieval_lib/figures/evaluation.png
-metrics/unieval_lib/figures/intermediate.png
-metrics/unieval_lib/figures/UniEval.png
-metrics/unieval_lib/intermediate_tasks/data_info.txt
-metrics/unieval_lib/intermediate_tasks/README.md
-metrics/unieval_lib/intermediate_tasks/train_inter.sh
-metrics/unieval_lib/intermediate_tasks/train_seq2seq.py
-metrics/unieval_lib/evaluation_tasks/README.md
-metrics/unieval_lib/evaluation_tasks/train_continual.sh
-metrics/unieval_lib/evaluation_tasks/train_multi.sh
-metrics/unieval_lib/evaluation_tasks/train_seq2seq.py
-metrics/unieval_lib/reproduce/correlation.py
-metrics/unieval_lib/reproduce/data_utils.py
-metrics/unieval_lib/reproduce/eval_data2text.sh
-metrics/unieval_lib/reproduce/eval_dialogue.sh
-metrics/unieval_lib/reproduce/eval_fact.sh
-metrics/unieval_lib/reproduce/eval_summarization.sh
-metrics/unieval_lib/reproduce/predict_score.py
-metrics/unieval_lib/reproduce/README.md
-metrics/unieval_lib/reproduce/data/data2text/sfhot.json
-metrics/unieval_lib/reproduce/data/data2text/sfres.json
-metrics/unieval_lib/reproduce/data/dialogue/topical_chat.json
-metrics/unieval_lib/reproduce/data/fact/qags_cnndm.json
-metrics/unieval_lib/reproduce/data/fact/qags_xsum.json
-metrics/unieval_lib/reproduce/data/summarization/summeval.json
-metrics/unieval_lib/reproduce/unieval_predict/data2text/sfhot_result.json
-metrics/unieval_lib/reproduce/unieval_predict/data2text/sfres_result.json
-metrics/unieval_lib/reproduce/unieval_predict/dialogue/topical_chat_result.json
-metrics/unieval_lib/reproduce/unieval_predict/fact/qags_cnndm_result.json
-metrics/unieval_lib/reproduce/unieval_predict/fact/qags_xsum_result.json
-metrics/unieval_lib/reproduce/unieval_predict/summarization/summeval_result.json
-metrics/geval/data/summeval.json
-metrics/geval/results/gpt4_coh_detailed.json
-metrics/geval/results/gpt4_con_detailed.json
-metrics/geval/results/gpt4_flu_detailed.json
-metrics/geval/results/gpt4_rel_detailed.json
-examples/summeval_results/correlation_heatmap.png
-examples/summeval_results/interim_results_20250422_1542.json
-examples/summeval_results/summeval_results.csv
-examples/summeval_results/summeval_results.json
-.idea/.gitignore
-.idea/deployment.xml
-.idea/misc.xml
-.idea/modules.xml
-.idea/text_eval_framework.iml
-.idea/vcs.xml
-.idea/webServers.xml
-.idea/inspectionProfiles/profiles_settings.xml
-examples/summeval_results/.DS_Store
-examples/summeval_results/correlation_heatmap_gemma3:27b.png
-examples/summeval_results/interim_results_20250422_1642.json
-examples/summeval_results/interim_results_20250422_1651.json
-examples/summeval_results/interim_results_20250423_1346.json
-examples/summeval_results/interim_results_20250423_1358.json
-examples/summeval_results/interim_results_20250423_1402.json
-examples/summeval_results/interim_results_20250423_1419.json
-examples/summeval_results/interim_results_20250423_1423.json
-examples/summeval_results/interim_results_20250423_2351.json
-examples/summeval_results/interim_results_20250424_0016.json
-examples/summeval_results/interim_results_20250424_1034.json
-examples/summeval_results/interim_results_20250424_1059.json
-examples/summeval_results/interim_results_20250424_1114.json
-examples/summeval_results/interim_results_20250424_1124.json
-examples/summeval_results/interim_results_20250424_1139.json
-examples/summeval_results/interim_results_20250426_0050.json
-examples/summeval_results/interim_results_20250426_0112.json
-examples/summeval_results/interim_results_20250427_1943.json
-examples/summeval_results/interim_results_20250428_1623.json
-examples/summeval_results/summeval_results_gemma3:27b.csv
-examples/summeval_results/interesting save/time_to_run_gemma3_27b_1.txt
-examples/summeval_results/interesting save/time_to_run_gemma3_27B_2.txt
-examples/summeval_results_test/correlation_heatmap_qwen2.5:72b.png
-examples/summeval_results_test/summeval_results_qwen2.5:72b.csv
-examples/summeval_results_test/summeval_results.json

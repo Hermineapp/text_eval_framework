@@ -1,37 +1,36 @@
 """
-Exemple simple d'utilisation du framework d'évaluation de texte.
+Simple example demonstrating basic usage of the text evaluation framework.
 """
 
 import sys
 import os
 
-# Ajouter le répertoire parent au chemin de recherche
+# Add parent directory to path for imports
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 sys.path.insert(0, parent_dir)
 
-# Import direct des modules
 from core.evaluator import TextEvaluator
 from metrics.bleu import BLEUMetric
 from metrics.rouge import ROUGEMetric
 
 
 def main():
-    # Création de l'évaluateur
+    # Create the evaluator
     evaluator = TextEvaluator()
 
-    # Ajout de métriques
+    # Add metrics
     evaluator.add_metric(BLEUMetric())
-    
+
     try:
         evaluator.add_metric(ROUGEMetric())
-        print("La métrique ROUGE a été chargée avec succès.")
+        print("ROUGE metric loaded successfully.")
     except ImportError:
-        print("La métrique ROUGE n'a pas pu être chargée. Vérifiez que les dépendances sont installées.")
+        print("ROUGE metric could not be loaded. Check that dependencies are installed.")
     except Exception as e:
-        print(f"Erreur lors du chargement de la métrique ROUGE: {e}")
+        print(f"Error loading ROUGE metric: {e}")
 
-    # Textes à évaluer
+    # Texts to evaluate
     references = [
         "The cat is on the mat.",
         "The weather is nice today.",
@@ -43,26 +42,26 @@ def main():
         "Books are my favorite thing to read."
     ]
 
-    # Évaluation
+    # Evaluate
     results = evaluator.evaluate(references, candidates)
 
-    # Affichage des résultats
-    print("\nRésultats de l'évaluation:")
+    # Display results
+    print("\nEvaluation results:")
     for metric_name, metric_results in results.items():
         print(f"\n{metric_name}:")
-        print(f"  Score global: {metric_results['score']:.4f}")
-        print(f"  Scores individuels: {[round(s, 4) for s in metric_results['individual_scores']]}")
+        print(f"  Global score: {metric_results['score']:.4f}")
+        print(f"  Individual scores: {[round(s, 4) for s in metric_results['individual_scores']]}")
 
-    # Génération d'un rapport
+    # Generate a report
     report = evaluator.generate_report(results)
-    print("\nRésumé du rapport:")
+    print("\nReport summary:")
     print(report.summary())
 
-    # Sauvegarde du rapport
+    # Save the report
     output_dir = os.path.join(parent_dir, "evaluation_results")
     os.makedirs(output_dir, exist_ok=True)
     saved_files = report.save(output_dir)
-    print(f"\nRapport sauvegardé dans: {', '.join(saved_files.values())}")
+    print(f"\nReport saved to: {', '.join(saved_files.values())}")
 
 
 if __name__ == "__main__":
